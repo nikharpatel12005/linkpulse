@@ -1,0 +1,18 @@
+name: LinkPulse CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t linkpulse:test .
+      - name: Start services
+        run: docker compose up -d --build
+      - name: Health check
+        run: |
+          sleep 10
+          curl -f http://localhost:8080/health
+      - name: Stop services
+        if: always()
+        run: docker compose down -v
