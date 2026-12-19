@@ -110,7 +110,7 @@ def auth_page():
     body = """
 <div class='authwrap'><div class='logo'>Link<span>Pulse</span></div><p class='tag'>Cloud-native URL shortener</p>
 <div class='authgrid'><div class='card'><h1>Welcome to LinkPulse</h1><p>Fast redirects. Real click analytics. Cloud-native Docker.</p>
-<input id='name' placeholder='Full name (signup only)'><input id='email' type='email' placeholder='Email'>
+<input id='fullName' placeholder='Full name (signup only)'><input id='email' type='email' placeholder='Email'>
 <input id='password' type='password' placeholder='Password minimum 6 characters'>
 <button onclick='register()'>Create Account</button><button onclick='login()'>Login</button><button onclick='demo()'>Try Demo Account</button>
 <p id='msg'></p></div>
@@ -122,7 +122,7 @@ def auth_page():
 <li>API Docs and System Health</li></ul></div></div></div>
 <script>
 async function post(url,data){let r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data||{})});let d=await r.json();msg.textContent=d.error||('Welcome '+d.user.name);if(r.ok)location.href='/dashboard';}
-function register(){post('/api/register',{name:name.value,email:email.value,password:password.value})}
+function register(){post('/api/register',{name:fullName.value,email:email.value,password:password.value})}
 function login(){post('/api/login',{email:email.value,password:password.value})}
 function demo(){post('/api/demo-login',{})}
 </script>"""
